@@ -47,8 +47,8 @@
 ;; Initiale Fenstergröße (full)
 ;;(add-to-list 'initial-frame-alist '(fullscreen . maximized))
 ;; Initiale Fenstergröße (custom)
-(add-to-list 'default-frame-alist '(width . 140))
-(add-to-list 'default-frame-alist '(height . 55))
+(add-to-list 'default-frame-alist '(width . 120))
+(add-to-list 'default-frame-alist '(height . 40))
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
 ;; `with-eval-after-load' block, otherwise Doom's defaults may override your
