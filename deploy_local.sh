@@ -35,7 +35,7 @@ for dir in "${FOLDERS_TO_SYNC[@]}"; do
         echo -e "${GREEN}[SKALPELL] Implantiere Organ: $dir${NC}"
 
         mkdir -p "$dest"
-        rsync -a --delete --exclude '.git' "$src/" "$dest/"
+        rsync -a --delete --exclude '.git' --exclude '.zsh_history' "$src/" "$dest/"
     else
         echo -e "${ORANGE}[WARNUNG] Spenderorgan $dir fehlt in der Kühlbox. Überspringe.${NC}"
     fi
