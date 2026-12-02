@@ -6,5 +6,4 @@ FOLDERS_TO_SYNC=(
     "wezterm"
     "zsh"
     "doom"
-    "yapt"
 )
