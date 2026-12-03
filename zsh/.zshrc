@@ -2,7 +2,7 @@
 
 # --- ENV & PATHS ---
 export PATH="$HOME/.atuin/bin:$HOME/.config/emacs/bin:$PATH"
-
+[[ -d "$HOME/.local/bin" ]] && export PATH="$HOME/.local/bin:$PATH"
 # --- ATUIN SETUP ---
 eval "$(atuin init zsh)"
 
@@ -16,16 +16,16 @@ else
     alias ls='ls --color=auto'
 fi
 
-alias asw="~/acc_switch/switch_acc.sh"
-
-# Ubuntu spefici workaround
-if [[ ! -f /etc/NIXOS ]]; then
-    alias emacs="WAYLAND_DISPLAY=wayland-0 GDK_BACKEND=wayland emacs"
+# Emacs im Hintergrund starten + auf Ubuntu Wayland erzwingen
+if [[ -f /etc/NIXOS ]]; then
+    emacs() { command emacs "$@" &! }
+else
+    emacs() { WAYLAND_DISPLAY=wayland-0 GDK_BACKEND=wayland command emacs "$@" &! }
 fi
-
-alias emacs="emacs & disown"
+# alias emacs="emacs & disown"
 alias sw="cd $HOME/Documents/sw_workspace"
 alias pomo="$HOME/Documents/sw_workspace/yapt/pomo"
+alias asw="~/acc_switch/switch_acc.sh"
 
 # --- GIT INFORMATION SETUP ---
 autoload -Uz vcs_info
